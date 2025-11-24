@@ -1,0 +1,51 @@
+AWS VPC Sizing:
+--------------
+VPC[Land]->Subnets-Sizing[based on ipaddresses]
+Example: VPC[100ipaddresses]->subnet1[50ip] & subnet2[50ip]
+Please dont split ip addresses something like below. If any new one comes int he future then it will assign.
+Networking - 2powern
+Device to Device connectivity - Need Ip address[public IP's]
+subnet to subnet - LAN Connectivity[private IP's]
+2Types of IP'S.They are:
+(1)IPV4
+(2)IPV6
+CIDR block range - Classless Inter Domain range.
+Static IP
+Private IP's : IPV4 & IPV6
+IPV4 - 32bits
+IPV6 - 128bits
+what exacly ranges?
+ipv4 address /16 or /24 - CIDR
+CIDR: 0-65535
+0-255
+10.0.0.0/16 - VPC router configuration
+10.0.0.1/16 - Network configuration
+10.0.0.2/16 - Future purpose reserved
+10.0.0.3/16 - Future purpose reserved
+10.0.0.0/28 - 2power4 = 16ipaddresses.
+/24 - 256 ipaddresses
+
+This is only for subnets creation.
+10.0.0.0/16-65536 ipaddresses
+10.0.0.0/24 - 256 ipaddresses
+10.0.1.0/24 - 256 ipaddresses
+10.0.2.0/24 - 256 ipaddresses
+10.0.3.0/24 - 256 ipaddresses
+
+Basic Project:
+--------------
+Mumbai Region-VPC Create-2Subnets[Public & Private Subnet]-Create IGW[Public Subnetki attach iyena RouteTable lo IGW connection attach chestam]-privatesubnet
+Here main difference is Route itself.
+1Subnet - EC2Instance-Connect via local
+2Subnet - EC2Instance-Trying to connect becuase IGW was not atatched thats why connection is failing
+But here usecase is once trying to connect to EC2 Instance via ssh then from public subnet ec2 instance to private ec2 instance successfully becuase both are in same network.
+
+Red dashes are all in SecurityGroups
+SG: Server levello security ni andhistundhi
+Attached security groups in both the Ec2 Instances.
+
+1VPC will have only 1IGW
+
+
+
+MumbaiRegion-Create VPC-Created Public and Private Subnets[Need to create 2Instances]-Created IGW and attached into VPC-
